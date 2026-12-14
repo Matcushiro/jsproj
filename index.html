@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Камень, ножницы, бумага</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ГЛАВНОЕ МЕНЮ -->
+  <section id="menu-screen" class="screen active">
+    <h1 class="title">Камень · Ножницы · Бумага</h1>
+    <div class="menu-buttons">
+      <button class="btn" data-action="settings">Старт</button>
+      <button class="btn" data-action="stats">Статистика</button>
+    </div>
+  </section>
+
+  <!-- НАСТРОЙКИ ИГРЫ -->
+  <section id="settings-screen" class="screen">
+    <h2>Настройки игры</h2>
+    <div class="panel">
+      <label>
+        Очков до победы:
+        <input type="number" id="target-points" min="1" max="20" value="3">
+      </label>
+      <label>
+        Раундов в одной игре (за одно очко):
+        <input type="number" id="rounds-per-point" min="1" max="9" value="3">
+      </label>
+      <p class="hint">
+        Очко получает тот, кто выиграл больше раундов в «игре».
+        При равном счёте играются дополнительные раунды.
+      </p>
+    </div>
+    <div class="menu-buttons">
+      <button class="btn" id="btn-begin">Начать игру</button>
+      <button class="btn secondary" data-action="menu">Назад</button>
+    </div>
+  </section>
+
+  <!-- ИГРА -->
+  <section id="game-screen" class="screen">
+    <div class="scoreboard">
+      <div>Вы: <b id="player-points">0</b></div>
+      <div>До победы: <b id="target-label">3</b></div>
+      <div>Соперник: <b id="ai-points">0</b></div>
+    </div>
+
+    <div id="game-info" class="game-info"></div>
+
+    <div class="arena">
+      <div class="slot">
+        <span class="label">Вы</span>
+        <div class="hand-wrapper">
+          <img id="player-fist" src="images/fist.png" alt="Кулак">
+          <img id="player-choice" class="hidden" alt="">
+        </div>
+      </div>
+
+      <div class="vs">VS</div>
+
+      <div class="slot">
+        <span class="label">Соперник</span>
+        <div class="hand-wrapper">
+          <img id="ai-fist" src="images/fist.png" alt="Кулак">
+          <img id="ai-choice" class="hidden" alt="">
+        </div>
+      </div>
+    </div>
+
+    <div id="result-text" class="result-text"></div>
+
+    <div class="choices">
+      <button class="choice-btn" data-choice="rock">
+        <img src="images/rock.png" alt="Камень">
+        <span>Камень</span>
+      </button>
+      <button class="choice-btn" data-choice="scissors">
+        <img src="images/scissors.png" alt="Ножницы">
+        <span>Ножницы</span>
+      </button>
+      <button class="choice-btn" data-choice="paper">
+        <img src="images/paper.png" alt="Бумага">
+        <span>Бумага</span>
+      </button>
+    </div>
+
+    <button id="btn-exit" class="btn secondary">Выйти в меню</button>
+  </section>
+
+  <!-- СТАТИСТИКА -->
+  <section id="stats-screen" class="screen">
+    <h2>Статистика</h2>
+    <div class="panel stats-panel">
+      <p>Всего матчей: <b id="st-matches">0</b></p>
+      <p>Побед в матчах: <b id="st-wins">0</b></p>
+      <p>Поражений в матчах: <b id="st-losses">0</b></p>
+      <p>Выигранных раундов: <b id="st-rounds-won">0</b></p>
+      <p>Проигранных раундов: <b id="st-rounds-lost">0</b></p>
+      <p>Ничьих: <b id="st-rounds-draw">0</b></p>
+    </div>
+
+    <h3>История матчей</h3>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Дата</th>
+          <th>Результат</th>
+          <th>Счёт</th>
+          <th>До победы</th>
+        </tr>
+      </thead>
+      <tbody id="history-body"></tbody>
+    </table>
+
+    <div class="menu-buttons">
+      <button class="btn danger" id="btn-clear-stats">Очистить</button>
+      <button class="btn secondary" data-action="menu">Назад</button>
+    </div>
+  </section>
+
+  <!-- МОДАЛЬНОЕ ОКНО ОКОНЧАНИЯ МАТЧА -->
+  <div id="end-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="end-title"></h2>
+      <p id="end-text"></p>
+      <button id="btn-end-menu" class="btn">В главное меню</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

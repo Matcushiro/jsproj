@@ -1,0 +1,285 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url('../assets/images/background.jpg') center / cover no-repeat fixed;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== Экраны ===== */
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 100vh;
+  padding: 20px;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.title {
+  font-size: 2.5rem;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.menu-buttons {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ===== Кнопки ===== */
+.btn {
+  padding: 14px 40px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 12px;
+  background: #ff9f1c;
+  color: #fff;
+  cursor: pointer;
+  min-width: 220px;
+  transition: transform 0.15s, background 0.2s, opacity 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.btn.secondary {
+  background: #4a5568;
+}
+
+.btn.danger {
+  background: #e53e3e;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== Панели и настройки ===== */
+.panel {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 25px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 320px;
+}
+
+.panel label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  font-size: 1.05rem;
+}
+
+.panel input[type="number"] {
+  width: 80px;
+  padding: 8px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.hint {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  max-width: 380px;
+}
+
+/* ===== Табло ===== */
+.scoreboard {
+  display: flex;
+  gap: 40px;
+  font-size: 1.4rem;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 12px 30px;
+  border-radius: 14px;
+}
+
+.game-info {
+  opacity: 0.9;
+  font-size: 1.05rem;
+}
+
+/* ===== Арена ===== */
+.arena {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.label {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.hand-wrapper {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.hand-wrapper img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.vs {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ffd166;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* Анимация кулака: движение вверх и вниз */
+.shaking {
+  animation: shake 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes shake {
+  from { transform: translateY(-30px); }
+  to   { transform: translateY(30px); }
+}
+
+/* ===== Результат ===== */
+.result-text {
+  font-size: 1.4rem;
+  min-height: 2.2em;
+  max-width: 700px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px 20px;
+  border-radius: 12px;
+}
+
+/* ===== Кнопки выбора ===== */
+.choices {
+  display: flex;
+  gap: 20px;
+}
+
+.choice-btn {
+  width: 140px;
+  padding: 12px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.choice-btn img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.choice-btn:hover:not(:disabled) {
+  border-color: #ffd166;
+  transform: translateY(-3px);
+}
+
+.choice-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ===== Статистика ===== */
+.stats-panel p {
+  font-size: 1.1rem;
+}
+
+.history-table {
+  border-collapse: collapse;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 420px;
+}
+
+.history-table th,
+.history-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ===== Модальное окно ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal-content {
+  background: #1f2937;
+  padding: 30px 40px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 600px) {
+  .arena {
+    gap: 15px;
+  }
+
+  .hand-wrapper {
+    width: 130px;
+    height: 130px;
+  }
+
+  .scoreboard {
+    gap: 15px;
+    font-size: 1.1rem;
+  }
+
+  .choice-btn {
+    width: 100px;
+  }
+}
